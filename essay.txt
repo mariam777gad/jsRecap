@@ -1,0 +1,92 @@
+1. What is the difference between forEach and for...of? When would you use each? (0.5 Grade)
+
+⁠forEach⁠ designed for synchronous code where you don't need to control the execution order or wait for operations to finish.
+ It executes all iterations at once without waiting for one to complete before starting the next. Therefore, it does not work well with ⁠await⁠ in asynchronous operations.
+ You cannot use ⁠break⁠ or ⁠continue⁠ inside ⁠forEach⁠.
+ The Reason: ⁠forEach⁠ accepts a callback function as its argument. Since ⁠break⁠ and ⁠continue⁠ are statements that control the flow of a loop, they cannot be used inside a separate function to stop the parent loop.
+
+⁠for...of⁠ Loop is the best choice when the order of execution matters.
+ It works perfectly with ⁠async/await⁠ because it acts as a real loop that pauses execution until each ⁠await⁠ finishes.
+ It fully supports ⁠break⁠ and ⁠continue⁠ statements, allowing you to stop or skip iterations whenever needed.
+
+
+
+2. What is hoisting and what is the Temporal Dead Zone (TDZ)? Explain with examples. (0.5 Grade)
+
+Hoisting is the mechanism where JavaScript moves all variable declarations (using ⁠var⁠) and function declarations to the top of their scope before the code starts executing.
+Temporal Dead Zone (TDZ) is a special behavior strictly for ⁠let⁠ and ⁠const⁠ variables. Even though the engine is aware of their existence due to hoisting, it keeps them in a "dead zone" where accessing them before their actual line of definition results in a ⁠ReferenceError⁠.
+
+EX1: Function declaration
+saySomthing();  
+function saySomthing() {
+  console.log("Hello!");
+}
+Output: "Hello!"
+The entire function is hoisted, so you can call it before it is defined.
+
+Ex2: Hoisting 
+console.log(a); 
+var a = 10;
+Output: undefined
+The variable is hoisted and initialized as ⁠undefined⁠.
+
+Ex3: TDZ
+console.log(b);
+let b = 20;    
+ReferenceError: Cannot access 'b' before initialization
+
+Ex4: Expression function using (var)
+myFunc(); 
+var myFunc = function() { console.log("Hi"); };
+TypeError: myFunc is not a function
+The variable is hoisted as ⁠undefined⁠, so calling it results in a ⁠TypeError⁠ because ⁠undefined⁠ is not a function
+
+Ex5:Expression function using (let or const)
+myFunc(); 
+const myFunc = () => console.log("Hi");
+ReferenceError: Cannot access 'myFunc' before initialization
+It enters the TDZ, resulting in a ⁠ReferenceError
+
+
+
+
+3. What are the main differences between == and ===? (0.5 Grade)
+
+==⁠ It compares only the values of the variables. If the types are different, it performs type coercion (implicit conversion) to convert them to a common type before comparing them.
+⁠===⁠ It compares both the value and the data type. It is considered the best practice (the safer option) because it does not perform any type conversion.
+
+
+
+
+
+4. Explain how try-catch works and why it is important in async operations. (0.5 Grade)
+
+⁠try⁠ place the code that might potentially fail (throw an error) inside try.
+⁠catch⁠ If an error occurs in the ⁠try⁠ block, the code execution immediately stops there and jumps to the ⁠catch⁠ block.
+so try and catch prevents the entire application from crashing and allows you to handle the error gracefully. 
+
+Unpredictability: Asynchronous operations, like fetching data from an API, rely on external factors . Therefore, they have a high probability of failing.
+Handling Rejected Promises: When using ⁠async/await⁠, a failed API call returns a "rejected Promise". Without a ⁠try-catch⁠ block, this unhandled rejection can break the application.
+
+
+
+
+5. What’s the difference between type conversion and coercion? Provide examples of each. (0.5 Grade)
+
+coercion conversion: happens when JavaScript automatically changes a value from one data type to another behind the scenes.
+
+EX1:
+ When you add a number to a string, JavaScript converts the number to a string and joins them together.
+ ⁠1 + "5"⁠ becomes ⁠"15"⁠ 
+
+EX2:
+ When you subtract a numeric string from a number, JavaScript converts the string to a number and performs the calculation.
+ ⁠10 - "5"⁠ becomes ⁠5⁠ 
+
+type conversion (Explicit): This is when you manually and intentionally tell JavaScript to change a value to a specific type.
+ You do this to ensure your data is in the format you need before you perform calculations or display it.
+ Example: You use built-in functions like ⁠Number()⁠, ⁠String()⁠, or ⁠Boolean()⁠ to force the change.
+
+EX:
+ ⁠Number("123")⁠ becomes the actual number ⁠123⁠.
+ ⁠String(456)⁠ becomes the string ⁠"456"⁠.
